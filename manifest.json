@@ -1,0 +1,16 @@
+{
+  "name": "Music App",
+  "short_name": "Music",
+  "description": "Слушай музыку онлайн и офлайн",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#1db954",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192x192/1db954/ffffff?text=M",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
