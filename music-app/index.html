@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music App</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">🎵 Music</div>
+  <nav>
+    <button class="nav-btn active" data-view="search">🔍 Поиск</button>
+    <button class="nav-btn" data-view="favorites">❤️ Избранное</button>
+    <button class="nav-btn" data-view="playlists">📁 Плейлисты</button>
+  </nav>
+  <button class="nav-btn settings-btn" id="openSettings">⚙️ Настройки</button>
+  <div class="offline-badge" id="offlineBadge">📵 Офлайн</div>
+</aside>
+
+<main class="main">
+  <section class="view active" id="view-search">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Найти музыку..." />
+      <button id="searchBtn">Найти</button>
+    </div>
+    <div class="results" id="searchResults"></div>
+  </section>
+
+  <section class="view" id="view-favorites">
+    <h2>❤️ Избранное</h2>
+    <div class="results" id="favoritesResults"></div>
+  </section>
+
+  <section class="view" id="view-playlists">
+    <div class="playlists-header">
+      <h2>📁 Плейлисты</h2>
+      <button id="createPlaylistBtn">+ Создать</button>
+    </div>
+    <div id="playlistsList"></div>
+    <div id="playlistTracks" class="hidden">
+      <button id="backToPlaylists">← Назад</button>
+      <h3 id="playlistTitle"></h3>
+      <div class="results" id="playlistTracksResults"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom nav (mobile) -->
+<nav class="bottom-nav">
+  <button class="nav-btn-mobile active" data-view="search">🔍<span>Поиск</span></button>
+  <button class="nav-btn-mobile" data-view="favorites">❤️<span>Избранное</span></button>
+  <button class="nav-btn-mobile" data-view="playlists">📁<span>Плейлисты</span></button>
+  <button class="nav-btn-mobile" id="openSettingsMobile">⚙️<span>О приложении</span></button>
+</nav>
+
+<!-- Player -->
+<div class="player">
+  <div class="player-info">
+    <img id="playerThumb" src="" alt="" />
+    <div>
+      <div class="player-title" id="playerTitle">Ничего не играет</div>
+      <div class="player-channel" id="playerChannel"></div>
+    </div>
+  </div>
+  <div class="player-controls">
+    <button id="prevBtn">⏮</button>
+    <button id="playPauseBtn">▶</button>
+    <button id="nextBtn">⏭</button>
+    <button id="repeatBtn" title="Повтор выкл">🔁</button>
+  </div>
+  <div class="player-right">
+    <span class="player-time" id="playerTime">0:00 / 0:00</span>
+    <input type="range" id="progressBar" value="0" min="0" max="100" step="0.1" />
+    <button id="favBtn" title="В избранное">🤍</button>
+    <div class="add-to-playlist-wrap">
+      <button id="addToPlaylistBtn" title="В плейлист">➕</button>
+      <div class="playlist-dropdown hidden" id="playlistDropdown"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Скрытый YouTube плеер -->
+<div id="ytPlayerEl" style="position:fixed;bottom:-9999px;left:-9999px;width:1px;height:1px;"></div>
+
+<!-- Settings Modal -->
+<div class="modal hidden" id="settingsModal">
+  <div class="modal-box">
+    <h3>О приложении</h3>
+    <p style="color:#b3b3b3;font-size:0.9rem">Поиск работает через iTunes Search API. Треки — 30-секундные превью.</p>
+    <div class="modal-actions">
+      <button id="closeSettings">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- Create Playlist Modal -->
+<div class="modal hidden" id="createPlaylistModal">
+  <div class="modal-box">
+    <h3>Новый плейлист</h3>
+    <input type="text" id="playlistNameInput" placeholder="Название плейлиста" />
+    <div class="modal-actions">
+      <button id="savePlaylist">Создать</button>
+      <button id="closePlaylist">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
